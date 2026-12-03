@@ -3,5 +3,4 @@ dist/
 coverage/
 prisma/*.db
 prisma/*.db-journal
-.env
 *.log
