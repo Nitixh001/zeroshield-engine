@@ -44,4 +44,4 @@ All endpoints require `x-tenant-id: <tenant>` (or `Authorization: Bearer <tenant
 ## Note on AI
 - **Tool used:** Antigravity AI coding assistant (NestJS/TypeScript/Prisma scaffolding, data exploration scripts, and test generation).
 - **One useful answer:** Identifying the exact `+2h` clock skew on `agent-31` (`evt-01143`) and how it broke the `acme` `s-558` / `hr-03` attack chain under the old 30-minute rule.
-- **One answer rejected/corrected:** The initial noise-suppression heuristic suggested suppressing only single-event components (`length === 1`), which produced 158 open incidents on `events.jsonl`. We corrected it to a structural actionability check (`isMultiStage || hasCritical || non-loop secret`), reducing open incidents to 3 (`acme`) and 1 (`northwind`).
+- **One answer rejected/corrected:** The initial noise-suppression heuristic suggested suppressing only single-event components (`length === 1`), which produced 158 open incidents on `events.jsonl`. I corrected it to a structural actionability check (`isMultiStage || hasCritical || non-loop secret`), reducing open incidents to 3 (`acme`) and 1 (`northwind`).
