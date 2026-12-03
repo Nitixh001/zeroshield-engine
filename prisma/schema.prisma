@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id                 String          @id @default(cuid())
+  eventId            String
+  fingerprint        String          @unique
+  tenantId           String
+  product            String
+  eventType          String
+  severity           String
+  assetId            String
+  agentId            String
+  secretId           String?
+  occurredAt         DateTime
+  receivedAt         DateTime
+  effectiveAt        DateTime
+  clockSkewCorrected Boolean         @default(false)
+  incidentLink       IncidentEvent?
+  createdAt          DateTime        @default(now())
+
+  @@index([tenantId, effectiveAt])
+  @@index([tenantId, assetId])
+  @@index([tenantId, secretId])
+}
+
+model Incident {
+  id                  String            @id
+  tenantId            String
+  title               String
+  severity            String
+  status              String            @default("open")
+  isMultiStage        Boolean           @default(false)
+  updatedAfterPublish Boolean           @default(false)
+  version             Int               @default(1)
+  firstSeenAt         DateTime
+  lastSeenAt          DateTime
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  events              IncidentEvent[]
+  history             IncidentHistory[]
+
+  @@index([tenantId])
+}
+
+model IncidentEvent {
+  id         String   @id @default(cuid())
+  incidentId String
+  eventId    String   @unique
+  reason     String
+  addedAt    DateTime @default(now())
+  incident   Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId])
+}
+
+model IncidentHistory {
+  id             String   @id @default(cuid())
+  incidentId     String
+  version        Int
+  action         String
+  details        String
+  triggerEventId String?
+  recordedAt     DateTime @default(now())
+  incident       Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId])
+}
